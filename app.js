@@ -39,6 +39,6 @@ app.use("/auth", authRoutes);
 
 // Démarrez le serveur sur un port spécifique
 const port = process.env.PORT || config.port;
-app.listen(port, () => {
+app.listen(port, "127.0.0.1", () => {
   console.log(`Serveur démarré sur le port ${port}`);
 });

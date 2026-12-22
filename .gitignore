@@ -1,3 +1,10 @@
 node_modules/
 .env
 *.log
+
+# Configuration locale
+/.env.local
+/.env.*.local
+!/.env.example
+*.sqlite
+*.sqlite-*
