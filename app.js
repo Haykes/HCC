@@ -1,7 +1,7 @@
 // Importez les dépendances nécessaires
 const express = require("express");
 const bodyParser = require("body-parser");
-const sqlite3 = require("sqlite3").verbose();
+const { DatabaseSync } = require("node:sqlite");
 const config = require("./config");
 
 // Importez les fichiers de route
@@ -14,19 +14,11 @@ const authRoutes = require("./routes/authRoutes");
 const app = express();
 
 // Utilisez le middleware bodyParser pour parser les requêtes JSON
-app.use(bodyParser.json());
+app.disable("x-powered-by");
+app.use(bodyParser.json({ limit: "16kb" }));
 
 // Configurez la connexion à la base de données SQLite
-const db = new sqlite3.Database(config.databasePath, (err) => {
-  if (err) {
-    console.error(
-      "Erreur lors de la connexion à la base de données SQLite:",
-      err.message
-    );
-  } else {
-    console.log("Connecté à la base de données SQLite");
-  }
-});
+const db = new DatabaseSync(config.databasePath);
 
 // Enregistrez la connexion à la base de données dans l'objet "app" pour y accéder dans les autres fichiers
 app.locals.db = db;

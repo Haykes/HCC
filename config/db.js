@@ -1,10 +1,9 @@
-const sqlite3 = require("sqlite3").verbose();
+const { DatabaseSync } = require("node:sqlite");
 
-// création de la base de données dans un fichier nommé 'ma_base_de_donnees.sqlite'
-const db = new sqlite3.Database("ma_base_de_donnees.sqlite");
+const db = new DatabaseSync(require("../config.js").databasePath);
 
 // création de la table "Adhérents"
-db.run(`CREATE TABLE Adherents (
+db.exec(`CREATE TABLE IF NOT EXISTS Adherents (
   id_adherent INTEGER PRIMARY KEY,
   nom TEXT,
   prenom TEXT,
@@ -15,7 +14,7 @@ db.run(`CREATE TABLE Adherents (
 )`);
 
 // création de la table "Actualités"
-db.run(`CREATE TABLE Actualites (
+db.exec(`CREATE TABLE IF NOT EXISTS Actualites (
   id_actualite INTEGER PRIMARY KEY,
   titre TEXT,
   contenu TEXT,
@@ -25,7 +24,7 @@ db.run(`CREATE TABLE Actualites (
 )`);
 
 // création de la table "Matchs"
-db.run(`CREATE TABLE Matchs (
+db.exec(`CREATE TABLE IF NOT EXISTS Matchs (
   id_match INTEGER PRIMARY KEY,
   date_match DATE,
   id_createur INTEGER,
@@ -35,7 +34,7 @@ db.run(`CREATE TABLE Matchs (
 )`);
 
 // création de la table de liaison "Participations"
-db.run(`CREATE TABLE Participations (
+db.exec(`CREATE TABLE IF NOT EXISTS Participations (
   id_adherent INTEGER,
   id_match INTEGER,
   PRIMARY KEY (id_adherent, id_match),
